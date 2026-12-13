@@ -4,63 +4,74 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trao quà Giáng sinh</title>
-<meta name="claude:search" content="Trang trao đổi quà Giáng sinh dùng một link chung. Mỗi người nhập tên để nhận số định danh dán lên món quà của mình, xem đồng hồ đếm ngược tới ngày mở quà, rồi quay lại nhập tên và số để biết số món quà mình được nhận. Giao diện xanh thông, đỏ và vàng với hộp quà minh hoạ.">
+<meta name="claude:search" content="Trang trao đổi quà Giáng sinh dùng một link chung. Mỗi người nhập tên để nhận số định danh dán lên món quà của mình, xem đồng hồ đếm ngược tới ngày mở quà, rồi quay lại nhập tên và số để biết số món quà mình được nhận. Giao diện vui nhộn màu kẹo ngọt với cây thông, ông già Noel cách điệu và confetti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: warm, playful, a little secretive — a gift exchange among friends.
-   IDEA: a numbered gift tag; your number goes on your present, a new number tells you which present is yours.
-   PICTURE: a wrapped box whose lid lifts to show a big number tag, under a countdown of day/hour/minute tiles.
-   COLOUR and TYPE: pine green ground, cranberry, gold; Baloo 2 for numbers and titles, Be Vietnam Pro for text.
-   LAYOUT: one centred column: title, countdown, gift box, one action card, small rules. */
-:root{--bg:#0f3d2e;--ink:#fdf7ec;--soft:#cfe3d7;--card:#fdf7ec;--cink:#14261e;--muted:#4b5f55;
---red:#c8102e;--red2:#9c0b22;--gold:#f2c14e;--line:#d9d2c2}
+/* VOICE: loud, cheerful, a party among friends.
+   IDEA: a sticker sheet of gift tags; every number is a sticker you slap on a present.
+   PICTURE: a candy-coloured scene: a chunky tree, a cheeky Santa and a gift whose lid pops to show your number.
+   COLOUR and TYPE: bubblegum pink ground, mint and sunny yellow, plum ink outlines; Baloo 2 numbers, Nunito text.
+   LAYOUT: one centred column: title, scene, countdown stickers, one action card, how-to strip. */
+:root{--bg:#ffd6e8;--ink:#2b1240;--pink:#ff4d8d;--pink2:#d92f6d;--mint:#3ddc97;--yellow:#ffd23f;--sky:#4cc9f0;--grape:#9b5de5;--card:#fff;--muted:#6b5679}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
-background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.07) 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 40% 70%,rgba(255,255,255,.05) 0 1.5px,transparent 2.5px);background-size:140px 140px,190px 190px,110px 110px}
-.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 64px}
-h1{font:800 clamp(32px,6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 8px;text-wrap:balance;text-align:center}
-.sub{color:var(--soft);text-align:center;margin:0 auto 18px;max-width:34em}
-.demo{background:var(--gold);color:#2a1d00;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:18px}
-.demo .row{margin-top:6px}
-.demo button{background:none;border:2px solid currentColor;border-radius:999px;padding:6px 12px;font:600 14px "Be Vietnam Pro",sans-serif;color:inherit;cursor:pointer;min-height:36px}
-.demo button[aria-pressed=true]{background:#2a1d00;color:var(--gold)}
-.cd-lbl{text-align:center;color:var(--soft);margin:0 0 8px;font-weight:600}
-.cd{display:grid;grid-template-columns:repeat(3,minmax(0,120px));gap:10px;justify-content:center}
-.cd div{background:var(--card);color:var(--red);border-radius:16px;padding:10px 6px 6px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
-.cd b{display:block;font:800 clamp(40px,10vw,60px)/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.cd span{color:var(--muted);font-size:14px;font-weight:600}
-.when{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
-.stage{display:flex;flex-direction:column;align-items:center;margin-top:18px}
-.gift{width:min(240px,62vw);aspect-ratio:1/1.05}
-.gift svg{width:100%;height:100%;overflow:visible}
-#lid{transition:transform .9s cubic-bezier(.2,1.4,.4,1);transform-origin:160px 120px}
-#tag{opacity:0;transform:translateY(50px);transition:opacity .4s .3s,transform .7s .3s cubic-bezier(.2,1.3,.4,1)}
-.open #lid{transform:translate(70px,-120px) rotate(24deg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle,#ffffff 0 3px,transparent 4px),radial-gradient(circle,#ffb3d1 0 5px,transparent 6px);background-size:46px 46px,120px 120px;background-position:0 0,23px 60px}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+h1{font:800 clamp(36px,7vw,56px)/1 "Baloo 2",system-ui,sans-serif;margin:0;text-align:center;text-wrap:balance;color:var(--pink);
+text-shadow:3px 3px 0 var(--ink);-webkit-text-stroke:1.5px var(--ink);letter-spacing:.5px}
+.sub{text-align:center;margin:10px auto 0;max-width:32em;font-weight:700}
+.demo{background:var(--yellow);border:3px solid var(--ink);border-radius:16px;padding:10px 14px;font-size:14px;margin-bottom:18px;box-shadow:4px 4px 0 var(--ink)}
+.demo .row{margin-top:8px}
+.demo button{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 12px;font:800 14px Nunito,sans-serif;color:var(--ink);cursor:pointer;min-height:36px}
+.demo button[aria-pressed=true]{background:var(--ink);color:var(--yellow)}
+.scene{position:relative;margin:14px auto 0;max-width:520px}
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+#lid{transition:transform .8s cubic-bezier(.2,1.5,.4,1);transform-box:fill-box;transform-origin:50% 100%}
+#tag{opacity:0;transform:translateY(40px) scale(.6);transform-box:fill-box;transform-origin:50% 100%;transition:opacity .3s .25s,transform .7s .25s cubic-bezier(.2,1.5,.4,1)}
+.open #lid{transform:translate(118px,-128px) rotate(14deg)}
 .open #tag{opacity:1;transform:none}
-.shake{animation:shake .45s ease-in-out 2}
-@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-.card{background:var(--card);color:var(--cink);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.card h2{font:800 26px/1.1 "Baloo 2",system-ui,sans-serif;margin:0 0 6px}
-.card p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
-label{display:block;font-weight:600;margin:12px 0 6px}
-input{width:100%;font:16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--cink)}
+.shake #box{animation:wob .4s ease-in-out 2;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wob{25%{transform:rotate(-6deg) scale(1.03)}75%{transform:rotate(6deg) scale(1.03)}}
+#santa{animation:peek 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes peek{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}
+.cd-lbl{text-align:center;font-weight:800;margin:18px 0 10px}
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,124px));gap:12px;justify-content:center}
+.cd div{border:3px solid var(--ink);border-radius:20px;padding:10px 6px 6px;text-align:center;box-shadow:5px 5px 0 var(--ink)}
+.cd div:nth-child(1){background:var(--mint);transform:rotate(-3deg)}
+.cd div:nth-child(2){background:var(--yellow);transform:rotate(2deg)}
+.cd div:nth-child(3){background:var(--sky);transform:rotate(-1.5deg)}
+.cd b{display:block;font:800 clamp(42px,11vw,64px)/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:14px;font-weight:800}
+.when{text-align:center;font-size:15px;font-weight:700;margin:16px 0 0}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:clamp(18px,3vw,28px);margin-top:24px;box-shadow:7px 7px 0 var(--ink)}
+.card h2{font:800 30px/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 6px}
+.card p{margin:0 0 12px}.muted{color:var(--muted);font-size:15px}
+#regCard{border-top:12px solid var(--mint)}#mineCard{border-top:12px solid var(--yellow)}#lockCard{border-top:12px solid var(--sky)}#openCard{border-top:12px solid var(--pink)}
+label{display:block;font-weight:800;margin:12px 0 6px}
+input{width:100%;font:17px/1.4 Nunito,system-ui,sans-serif;font-weight:700;padding:12px 14px;border-radius:14px;border:3px solid var(--ink);background:#fff8fb;color:var(--ink)}
+input:focus{background:#fff}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.btn{font:600 16px/1 "Be Vietnam Pro",system-ui,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2)}
-.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red2)}
-.btn:disabled{opacity:.55;cursor:wait}
-.btn.ghost{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px currentColor}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.big{display:flex;align-items:center;gap:16px;background:#fff4d6;border-radius:16px;padding:14px 18px;margin:4px 0 12px}
-.big b{font:800 64px/1 "Baloo 2",system-ui,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
-.err{color:var(--red);font-weight:600;margin-top:10px}
-.rules{color:var(--soft);font-size:14px;margin-top:22px}
-.rules ol{padding-left:20px;margin:6px 0 0}
+.btn{font:800 17px/1 Nunito,system-ui,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:3px solid var(--ink);cursor:pointer;background:var(--pink);color:#fff;box-shadow:4px 4px 0 var(--ink);transition:transform .1s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:#fff;color:var(--ink);font-size:15px;min-height:44px}
+:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.big{display:flex;align-items:center;gap:16px;background:var(--yellow);border:3px dashed var(--ink);border-radius:18px;padding:12px 18px;margin:6px 0 14px}
+.big b{font:800 72px/1 "Baloo 2",system-ui,sans-serif;color:var(--pink);-webkit-text-stroke:2px var(--ink);font-variant-numeric:tabular-nums;flex:none}
+.err{color:var(--pink2);font-weight:800;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.steps div{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;font-size:15px}
+.steps b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);font:800 18px "Baloo 2",sans-serif;margin-bottom:4px}
+.steps div:nth-child(1) b{background:var(--mint)}.steps div:nth-child(2) b{background:var(--yellow)}.steps div:nth-child(3) b{background:var(--pink);color:#fff}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
 .hide{display:none!important}
-@media (prefers-reduced-motion:reduce){#lid,#tag{transition:none}.shake{animation:none}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}.big b{font-size:60px}}
+@media (prefers-reduced-motion:reduce){#lid,#tag{transition:none}#santa,.shake #box{animation:none}}
 </style>
 </head>
 <body>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <div class="wrap">
   <div class="demo hide" id="demo">
     <div>Đang chạy thử: dữ liệu chỉ lưu trên máy này cho tới khi nối Google Sheet. Bấm để thử từng giai đoạn:</div>
@@ -70,7 +81,61 @@ input{width:100%;font:16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:12p
   </div>
 
   <h1>Trao quà Giáng sinh</h1>
-  <p class="sub" id="sub">Nhập tên để nhận số của bạn, dán số đó lên món quà bạn chuẩn bị. Đến ngày mở quà, quay lại đây để biết bạn được nhận món quà số mấy.</p>
+  <p class="sub" id="sub">Nhập tên để nhận số của bạn, dán số đó lên món quà bạn chuẩn bị. Đến ngày mở quà, quay lại đây để biết bạn được nhận món quà số mấy!</p>
+
+  <div class="scene" id="gift">
+    <svg viewBox="0 0 520 300" aria-hidden="true">
+      <!-- ground -->
+      <ellipse cx="260" cy="284" rx="250" ry="16" fill="#ffb3d1"/>
+      <!-- tree -->
+      <g stroke="#2b1240" stroke-width="4" stroke-linejoin="round">
+        <rect x="92" y="232" width="34" height="46" rx="6" fill="#b5651d"/>
+        <path d="M109 150 L180 244 Q109 258 38 244 Z" fill="#3ddc97"/>
+        <path d="M109 104 L166 186 Q109 198 52 186 Z" fill="#2fc488"/>
+        <path d="M109 60 L150 128 Q109 138 68 128 Z" fill="#3ddc97"/>
+        <path d="M109 18 l8 17 18 2 -13 12 4 18 -17 -9 -17 9 4 -18 -13 -12 18 -2z" fill="#ffd23f"/>
+      </g>
+      <g stroke="#2b1240" stroke-width="3">
+        <circle cx="88" cy="226" r="9" fill="#ff4d8d"/><circle cx="140" cy="214" r="9" fill="#4cc9f0"/>
+        <circle cx="112" cy="168" r="8" fill="#ffd23f"/><circle cx="80" cy="176" r="8" fill="#9b5de5"/>
+        <circle cx="132" cy="120" r="7" fill="#ff4d8d"/><circle cx="96" cy="108" r="7" fill="#4cc9f0"/>
+        <circle cx="152" cy="236" r="7" fill="#9b5de5"/><circle cx="66" cy="238" r="7" fill="#ffd23f"/>
+      </g>
+      <!-- santa -->
+      <g id="santa" stroke="#2b1240" stroke-width="4" stroke-linejoin="round">
+        <path d="M376 278 Q376 196 432 196 Q488 196 488 278 Z" fill="#ff4d8d"/>
+        <rect x="376" y="240" width="112" height="14" fill="#2b1240"/>
+        <rect x="422" y="238" width="20" height="18" rx="3" fill="#ffd23f"/>
+        <circle cx="432" cy="160" r="40" fill="#ffd1b3"/>
+        <path d="M392 166 Q394 222 432 228 Q470 222 472 166 Q452 182 432 176 Q412 182 392 166Z" fill="#fff"/>
+        <path d="M404 126 Q430 70 482 96 Q470 104 470 128 Z" fill="#ff4d8d"/>
+        <circle cx="486" cy="96" r="11" fill="#fff"/>
+        <rect x="392" y="120" width="82" height="18" rx="9" fill="#fff"/>
+        <circle cx="418" cy="154" r="4" fill="#2b1240" stroke="none"/><circle cx="446" cy="154" r="4" fill="#2b1240" stroke="none"/>
+        <circle cx="432" cy="168" r="7" fill="#ff8fb3"/>
+      </g>
+      <!-- gift box -->
+      <g id="box">
+        <g id="tag" stroke="#2b1240" stroke-width="4">
+          <rect x="218" y="58" width="104" height="104" rx="22" fill="#fff"/>
+          <circle cx="270" cy="76" r="6" fill="#ff4d8d"/>
+          <text id="tagNum" x="270" y="142" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="62" fill="#ff4d8d" stroke-width="2.5">?</text>
+        </g>
+        <g stroke="#2b1240" stroke-width="4" stroke-linejoin="round">
+          <rect x="200" y="176" width="140" height="102" rx="10" fill="#4cc9f0"/>
+          <rect x="258" y="176" width="24" height="102" fill="#ffd23f"/>
+          <circle cx="226" cy="206" r="6" fill="#fff" stroke="none"/><circle cx="316" cy="242" r="6" fill="#fff" stroke="none"/><circle cx="230" cy="256" r="5" fill="#fff" stroke="none"/><circle cx="314" cy="200" r="5" fill="#fff" stroke="none"/>
+          <g id="lid">
+            <rect x="190" y="150" width="160" height="30" rx="8" fill="#9b5de5"/>
+            <rect x="258" y="150" width="24" height="30" fill="#ffd23f"/>
+            <path d="M270 150 C240 112 206 120 220 142 C228 152 252 152 270 150Z" fill="#ffd23f"/>
+            <path d="M270 150 C300 112 334 120 320 142 C312 152 288 152 270 150Z" fill="#ffd23f"/>
+            <circle cx="270" cy="148" r="10" fill="#ff4d8d"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
 
   <div id="countWrap">
     <p class="cd-lbl" id="cdLbl">Còn lại đến ngày mở quà</p>
@@ -80,35 +145,6 @@ input{width:100%;font:16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:12p
       <div><b id="cdM">–</b><span>phút</span></div>
     </div>
     <p class="when" id="when"></p>
-  </div>
-
-  <div class="stage">
-    <div class="gift" id="gift">
-      <svg viewBox="0 0 320 336" aria-hidden="true">
-        <defs>
-          <linearGradient id="bx" x1="0" x2="1"><stop offset="0" stop-color="#e0283f"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#8f0a1f"/></linearGradient>
-          <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ee3a50"/><stop offset="1" stop-color="#a50d25"/></linearGradient>
-        </defs>
-        <ellipse cx="160" cy="322" rx="130" ry="12" fill="rgba(0,0,0,.28)"/>
-        <g id="tag">
-          <rect x="95" y="20" width="130" height="130" rx="18" fill="#fdf7ec"/>
-          <circle cx="160" cy="38" r="6" fill="#0f3d2e"/>
-          <text id="tagNum" x="160" y="122" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="72" fill="#c8102e">?</text>
-        </g>
-        <rect x="40" y="140" width="240" height="180" rx="10" fill="url(#bx)"/>
-        <rect x="40" y="140" width="240" height="16" fill="rgba(0,0,0,.18)"/>
-        <rect x="146" y="140" width="28" height="180" fill="#f2c14e"/>
-        <rect x="146" y="140" width="7" height="180" fill="rgba(255,255,255,.35)"/>
-        <g id="lid">
-          <rect x="28" y="106" width="264" height="40" rx="8" fill="url(#lg)"/>
-          <rect x="28" y="106" width="264" height="6" rx="3" fill="rgba(255,255,255,.25)"/>
-          <rect x="146" y="106" width="28" height="40" fill="#f2c14e"/>
-          <path d="M160 106 C120 60 82 70 98 96 C108 110 140 108 160 106Z" fill="#f2c14e" stroke="#c99a2e" stroke-width="3"/>
-          <path d="M160 106 C200 60 238 70 222 96 C212 110 180 108 160 106Z" fill="#f2c14e" stroke="#c99a2e" stroke-width="3"/>
-          <circle cx="160" cy="104" r="11" fill="#e3ad35"/>
-        </g>
-      </svg>
-    </div>
   </div>
 
   <p class="sub" id="loading">Đang tải…</p>
@@ -128,8 +164,8 @@ input{width:100%;font:16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:12p
   <!-- My number (after registering, on this device) -->
   <div class="card hide" id="mineCard">
     <h2 id="mineTitle">Bạn đã tham gia!</h2>
-    <div class="big"><b id="mineNum"></b><div><strong>Số định danh của bạn</strong><br><span class="muted">Ghi số này lên món quà bạn chuẩn bị.</span></div></div>
-    <p>Hãy chụp màn hình hoặc ghi lại số này. Đến ngày mở quà, bạn cần nhập <strong>đúng tên</strong> và <strong>số này</strong> để biết món quà của mình.</p>
+    <div class="big"><b id="mineNum"></b><div><strong>Số định danh của bạn</strong><br>Ghi số này lên món quà bạn chuẩn bị.</div></div>
+    <p>Chụp màn hình hoặc ghi lại số này nhé. Đến ngày mở quà, bạn cần nhập <strong>đúng tên</strong> và <strong>số này</strong> để biết món quà của mình.</p>
     <button class="btn ghost" id="otherBtn" type="button">Đăng ký cho người khác trên máy này</button>
   </div>
 
@@ -153,17 +189,14 @@ input{width:100%;font:16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:12p
     </form>
     <div class="err hide" id="revErr"></div>
     <div class="hide" id="revOut">
-      <div class="big" style="margin-top:16px"><b id="revNum"></b><div><strong id="revWho"></strong><br><span class="muted">Tìm món quà dán số này, đó là quà của bạn.</span></div></div>
+      <div class="big" style="margin-top:16px"><b id="revNum"></b><div><strong id="revWho"></strong><br>Tìm món quà dán số này, đó là quà của bạn!</div></div>
     </div>
   </div>
 
-  <div class="rules">
-    <strong>Cách chơi</strong>
-    <ol>
-      <li>Nhập tên, bấm Xác nhận tham gia. Ai đăng ký trước nhận số nhỏ hơn.</li>
-      <li>Dán số định danh của bạn lên món quà bạn mang tới.</li>
-      <li>Đến ngày mở quà, nhập lại tên và số để nhận một số mới: đó là số món quà dành cho bạn. Không ai nhận lại quà của chính mình.</li>
-    </ol>
+  <div class="steps">
+    <div><b>1</b><br>Nhập tên, bấm Xác nhận tham gia. Ai đăng ký trước nhận số nhỏ hơn.</div>
+    <div><b>2</b><br>Dán số định danh của bạn lên món quà bạn mang tới.</div>
+    <div><b>3</b><br>Ngày mở quà, nhập lại tên và số để biết món quà của bạn. Không ai nhận lại quà của chính mình.</div>
   </div>
 </div>
 
@@ -265,6 +298,19 @@ async function refresh(){
   catch(e){ $("loading").textContent = "Không tải được. Kiểm tra kết nối hoặc link Google Sheet."; }
 }
 
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("confetti"), x = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight;
+  const cols = ["#ff4d8d","#3ddc97","#ffd23f","#4cc9f0","#9b5de5"];
+  const ps = Array.from({length:140}, () => ({x:W/2, y:H*0.35, vx:(Math.random()-.5)*14, vy:-Math.random()*12-4,
+    r:Math.random()*6+4, a:Math.random()*6, va:(Math.random()-.5)*.3, c:cols[Math.floor(Math.random()*cols.length)]}));
+  let t = 0;
+  (function f(){ x.clearRect(0,0,W,H); t++;
+    ps.forEach(p => { p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+      x.save(); x.translate(p.x,p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2); x.restore(); });
+    if(t < 160) requestAnimationFrame(f); else x.clearRect(0,0,W,H); })();
+}
+
 $("regForm").addEventListener("submit", async e => {
   e.preventDefault(); $("regErr").classList.add("hide");
   const btn = $("regBtn"); btn.disabled = true; btn.textContent = "Đang gửi…";
@@ -273,7 +319,7 @@ $("regForm").addEventListener("submit", async e => {
     if(!r.ok) showErr("regErr", r.error);
     else { store.set(MINE, {id:r.id, name:r.name}); st.count = r.count;
       const g = $("gift"); g.classList.remove("open"); setTag(r.id); g.classList.add("shake");
-      setTimeout(() => { g.classList.remove("shake"); render(); window.scrollTo({top:0,behavior:"smooth"}); }, 900); }
+      setTimeout(() => { g.classList.remove("shake"); render(); confetti(); window.scrollTo({top:0,behavior:"smooth"}); }, 900); }
   }catch(err){ showErr("regErr","net"); }
   btn.disabled = false; btn.textContent = "Xác nhận tham gia";
 });
@@ -287,7 +333,7 @@ $("revForm").addEventListener("submit", async e => {
     else { const g = $("gift"); g.classList.remove("open"); setTag(r.gift); g.classList.add("shake");
       setTimeout(() => { g.classList.remove("shake"); g.classList.add("open");
         $("revNum").textContent = r.gift; $("revWho").textContent = r.name + ", quà của bạn là món số " + r.gift;
-        $("revOut").classList.remove("hide"); }, 900); }
+        $("revOut").classList.remove("hide"); confetti(); }, 900); }
   }catch(err){ showErr("revErr","net"); }
   btn.disabled = false; btn.textContent = "Mở quà";
 });
