@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trao quà Giáng sinh</title>
+<meta name="claude:search" content="Trang trao đổi quà Giáng sinh dùng một link chung. Mỗi người nhập tên để nhận số định danh dán lên món quà của mình, xem đồng hồ đếm ngược tới ngày mở quà, rồi quay lại nhập tên và số để biết số món quà mình được nhận. Giao diện xanh thông, đỏ và vàng với hộp quà minh hoạ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, a little secretive — a gift exchange among friends.
+   IDEA: a numbered gift tag; your number goes on your present, a new number tells you which present is yours.
+   PICTURE: a wrapped box whose lid lifts to show a big number tag, under a countdown of day/hour/minute tiles.
+   COLOUR and TYPE: pine green ground, cranberry, gold; Baloo 2 for numbers and titles, Be Vietnam Pro for text.
+   LAYOUT: one centred column: title, countdown, gift box, one action card, small rules. */
+:root{--bg:#0f3d2e;--ink:#fdf7ec;--soft:#cfe3d7;--card:#fdf7ec;--cink:#14261e;--muted:#4b5f55;
+--red:#c8102e;--red2:#9c0b22;--gold:#f2c14e;--line:#d9d2c2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+background-image:radial-gradient(circle at 20% 10%,rgba(255,255,255,.07) 0 2px,transparent 3px),radial-gradient(circle at 70% 30%,rgba(255,255,255,.06) 0 2px,transparent 3px),radial-gradient(circle at 40% 70%,rgba(255,255,255,.05) 0 1.5px,transparent 2.5px);background-size:140px 140px,190px 190px,110px 110px}
+.wrap{max-width:720px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 64px}
+h1{font:800 clamp(32px,6vw,48px)/1.05 "Baloo 2",system-ui,sans-serif;margin:0 0 8px;text-wrap:balance;text-align:center}
+.sub{color:var(--soft);text-align:center;margin:0 auto 18px;max-width:34em}
+.demo{background:var(--gold);color:#2a1d00;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.demo .row{margin-top:6px}
+.demo button{background:none;border:2px solid currentColor;border-radius:999px;padding:6px 12px;font:600 14px "Be Vietnam Pro",sans-serif;color:inherit;cursor:pointer;min-height:36px}
+.demo button[aria-pressed=true]{background:#2a1d00;color:var(--gold)}
+.cd-lbl{text-align:center;color:var(--soft);margin:0 0 8px;font-weight:600}
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,120px));gap:10px;justify-content:center}
+.cd div{background:var(--card);color:var(--red);border-radius:16px;padding:10px 6px 6px;text-align:center;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.cd b{display:block;font:800 clamp(40px,10vw,60px)/1 "Baloo 2",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cd span{color:var(--muted);font-size:14px;font-weight:600}
+.when{text-align:center;color:var(--soft);font-size:14px;margin:10px 0 0}
+.stage{display:flex;flex-direction:column;align-items:center;margin-top:18px}
+.gift{width:min(240px,62vw);aspect-ratio:1/1.05}
+.gift svg{width:100%;height:100%;overflow:visible}
+#lid{transition:transform .9s cubic-bezier(.2,1.4,.4,1);transform-origin:160px 120px}
+#tag{opacity:0;transform:translateY(50px);transition:opacity .4s .3s,transform .7s .3s cubic-bezier(.2,1.3,.4,1)}
+.open #lid{transform:translate(70px,-120px) rotate(24deg)}
+.open #tag{opacity:1;transform:none}
+.shake{animation:shake .45s ease-in-out 2}
+@keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.card{background:var(--card);color:var(--cink);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{font:800 26px/1.1 "Baloo 2",system-ui,sans-serif;margin:0 0 6px}
+.card p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input{width:100%;font:16px/1.4 "Be Vietnam Pro",system-ui,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--cink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{font:600 16px/1 "Be Vietnam Pro",system-ui,sans-serif;min-height:48px;padding:0 24px;border-radius:999px;border:0;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2)}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--red2)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn.ghost{background:transparent;color:var(--cink);box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.big{display:flex;align-items:center;gap:16px;background:#fff4d6;border-radius:16px;padding:14px 18px;margin:4px 0 12px}
+.big b{font:800 64px/1 "Baloo 2",system-ui,sans-serif;color:var(--red);font-variant-numeric:tabular-nums}
+.err{color:var(--red);font-weight:600;margin-top:10px}
+.rules{color:var(--soft);font-size:14px;margin-top:22px}
+.rules ol{padding-left:20px;margin:6px 0 0}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){#lid,#tag{transition:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="demo hide" id="demo">
+    <div>Đang chạy thử: dữ liệu chỉ lưu trên máy này cho tới khi nối Google Sheet. Bấm để thử từng giai đoạn:</div>
+    <div class="row">
+      <button data-ph="register">Đang đăng ký</button><button data-ph="locked">Đã khoá</button><button data-ph="open">Ngày mở quà</button><button id="demoReset">Xoá dữ liệu thử</button>
+    </div>
+  </div>
+
+  <h1>Trao quà Giáng sinh</h1>
+  <p class="sub" id="sub">Nhập tên để nhận số của bạn, dán số đó lên món quà bạn chuẩn bị. Đến ngày mở quà, quay lại đây để biết bạn được nhận món quà số mấy.</p>
+
+  <div id="countWrap">
+    <p class="cd-lbl" id="cdLbl">Còn lại đến ngày mở quà</p>
+    <div class="cd" role="timer" aria-live="off">
+      <div><b id="cdD">–</b><span>ngày</span></div>
+      <div><b id="cdH">–</b><span>giờ</span></div>
+      <div><b id="cdM">–</b><span>phút</span></div>
+    </div>
+    <p class="when" id="when"></p>
+  </div>
+
+  <div class="stage">
+    <div class="gift" id="gift">
+      <svg viewBox="0 0 320 336" aria-hidden="true">
+        <defs>
+          <linearGradient id="bx" x1="0" x2="1"><stop offset="0" stop-color="#e0283f"/><stop offset=".55" stop-color="#c8102e"/><stop offset="1" stop-color="#8f0a1f"/></linearGradient>
+          <linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ee3a50"/><stop offset="1" stop-color="#a50d25"/></linearGradient>
+        </defs>
+        <ellipse cx="160" cy="322" rx="130" ry="12" fill="rgba(0,0,0,.28)"/>
+        <g id="tag">
+          <rect x="95" y="20" width="130" height="130" rx="18" fill="#fdf7ec"/>
+          <circle cx="160" cy="38" r="6" fill="#0f3d2e"/>
+          <text id="tagNum" x="160" y="122" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="72" fill="#c8102e">?</text>
+        </g>
+        <rect x="40" y="140" width="240" height="180" rx="10" fill="url(#bx)"/>
+        <rect x="40" y="140" width="240" height="16" fill="rgba(0,0,0,.18)"/>
+        <rect x="146" y="140" width="28" height="180" fill="#f2c14e"/>
+        <rect x="146" y="140" width="7" height="180" fill="rgba(255,255,255,.35)"/>
+        <g id="lid">
+          <rect x="28" y="106" width="264" height="40" rx="8" fill="url(#lg)"/>
+          <rect x="28" y="106" width="264" height="6" rx="3" fill="rgba(255,255,255,.25)"/>
+          <rect x="146" y="106" width="28" height="40" fill="#f2c14e"/>
+          <path d="M160 106 C120 60 82 70 98 96 C108 110 140 108 160 106Z" fill="#f2c14e" stroke="#c99a2e" stroke-width="3"/>
+          <path d="M160 106 C200 60 238 70 222 96 C212 110 180 108 160 106Z" fill="#f2c14e" stroke="#c99a2e" stroke-width="3"/>
+          <circle cx="160" cy="104" r="11" fill="#e3ad35"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <p class="sub" id="loading">Đang tải…</p>
+
+  <!-- Phase 1: register -->
+  <div class="card hide" id="regCard">
+    <h2>Tham gia trao quà</h2>
+    <p class="muted" id="regInfo"></p>
+    <form id="regForm">
+      <label for="regName">Họ tên của bạn</label>
+      <input id="regName" autocomplete="name" maxlength="60" placeholder="VD: Nguyễn Văn A">
+      <div class="row"><button class="btn" id="regBtn" type="submit">Xác nhận tham gia</button></div>
+    </form>
+    <div class="err hide" id="regErr"></div>
+  </div>
+
+  <!-- My number (after registering, on this device) -->
+  <div class="card hide" id="mineCard">
+    <h2 id="mineTitle">Bạn đã tham gia!</h2>
+    <div class="big"><b id="mineNum"></b><div><strong>Số định danh của bạn</strong><br><span class="muted">Ghi số này lên món quà bạn chuẩn bị.</span></div></div>
+    <p>Hãy chụp màn hình hoặc ghi lại số này. Đến ngày mở quà, bạn cần nhập <strong>đúng tên</strong> và <strong>số này</strong> để biết món quà của mình.</p>
+    <button class="btn ghost" id="otherBtn" type="button">Đăng ký cho người khác trên máy này</button>
+  </div>
+
+  <!-- Phase 2: locked -->
+  <div class="card hide" id="lockCard">
+    <h2>Đã khoá đăng ký</h2>
+    <p id="lockInfo"></p>
+    <p class="muted">Nếu quên số định danh, hãy hỏi người tổ chức.</p>
+  </div>
+
+  <!-- Phase 3: open -->
+  <div class="card hide" id="openCard">
+    <h2>Mở quà nào!</h2>
+    <p class="muted">Nhập lại tên và số định danh để biết bạn được nhận món quà số mấy.</p>
+    <form id="revForm">
+      <label for="revName">Họ tên lúc đăng ký</label>
+      <input id="revName" autocomplete="name" maxlength="60">
+      <label for="revId">Số định danh</label>
+      <input id="revId" inputmode="numeric" pattern="[0-9]*" maxlength="4" style="max-width:160px">
+      <div class="row"><button class="btn" id="revBtn" type="submit">Mở quà</button></div>
+    </form>
+    <div class="err hide" id="revErr"></div>
+    <div class="hide" id="revOut">
+      <div class="big" style="margin-top:16px"><b id="revNum"></b><div><strong id="revWho"></strong><br><span class="muted">Tìm món quà dán số này, đó là quà của bạn.</span></div></div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <strong>Cách chơi</strong>
+    <ol>
+      <li>Nhập tên, bấm Xác nhận tham gia. Ai đăng ký trước nhận số nhỏ hơn.</li>
+      <li>Dán số định danh của bạn lên món quà bạn mang tới.</li>
+      <li>Đến ngày mở quà, nhập lại tên và số để nhận một số mới: đó là số món quà dành cho bạn. Không ai nhận lại quà của chính mình.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+{
+// ===== Dán link Web app của Google Apps Script vào đây. Để trống = chế độ chạy thử. =====
+const API_URL = "https://script.google.com/macros/s/AKfycbzgdVHzupcqT54VBkOYYeziOGz62K3be7pAleLCBZG8aCNwk_p0W7YIHE2WaFta0A/exec";
+// =======================================================================================
+
+const $ = id => document.getElementById(id);
+const MINE = "xmas-id-v1", DEMO = "xmas-demo-v2";
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
+                set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+                del(k){ try{ localStorage.removeItem(k); }catch(e){} } };
+const norm = s => String(s||"").replace(/\s+/g," ").trim().toLowerCase();
+
+// ---- demo backend: same rules as Code.gs, stored in this browser ----
+const demo = {
+  db(){ return store.get(DEMO) || { phase:"register", rows:[] }; },
+  save(d){ store.set(DEMO, d); },
+  times(ph){ const h = 3600e3, n = Date.now();
+    return ph==="register" ? {close:n+2*24*h+5*h, open:n+5*24*h+7*h} : ph==="locked" ? {close:n-h, open:n+3*24*h+4*h+20*60e3} : {close:n-2*24*h, open:n-h}; },
+  status(){ const d = this.db(); return Object.assign({ok:true, phase:d.phase, now:Date.now(), count:d.rows.length}, this.times(d.phase)); },
+  register(name){ const d = this.db(), clean = String(name||"").replace(/\s+/g," ").trim();
+    if(d.phase!=="register") return {ok:false,error:"closed"};
+    if(clean.length<2 || clean.length>60) return {ok:false,error:"bad_name"};
+    if(d.rows.some(r=>norm(r.name)===norm(clean))) return {ok:false,error:"name_taken"};
+    const id = d.rows.reduce((m,r)=>Math.max(m,r.id),0)+1; d.rows.push({id,name:clean,gift:null}); this.save(d);
+    return {ok:true,id,name:clean,count:d.rows.length}; },
+  reveal(name,id){ const d = this.db();
+    if(d.phase!=="open") return {ok:false,error:"not_open"};
+    const me = d.rows.find(r=>r.id===Number(id) && norm(r.name)===norm(name));
+    if(!me) return {ok:false,error:"no_match"};
+    if(d.rows.length<2) return {ok:false,error:"too_few"};
+    if(d.rows.some(r=>r.gift===null)){ const ids = d.rows.map(r=>r.id); let p;
+      do{ p = ids.slice(); for(let i=p.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [p[i],p[j]]=[p[j],p[i]]; } }while(p.some((v,k)=>v===ids[k]));
+      d.rows.forEach((r,k)=>r.gift=p[k]); this.save(d); }
+    const m = d.rows.find(r=>r.id===me.id); return {ok:true,id:m.id,name:m.name,gift:m.gift}; }
+};
+
+async function api(action, body){
+  if(!API_URL){ await new Promise(r=>setTimeout(r,450));
+    return action==="status" ? demo.status() : action==="register" ? demo.register(body.name) : demo.reveal(body.name, body.id); }
+  const res = action==="status" ? await fetch(API_URL)
+    : await fetch(API_URL, { method:"POST", body: JSON.stringify(Object.assign({action}, body)) }); // text/plain: no CORS preflight
+  return res.json();
+}
+
+const ERR = { closed:"Đã hết hạn đăng ký.", bad_name:"Hãy nhập họ tên (ít nhất 2 ký tự).",
+  name_taken:"Tên này đã đăng ký rồi. Nếu là bạn, hãy dùng số đã nhận; nếu trùng tên với người khác, thêm chữ để phân biệt (VD: Minh Anh HR).",
+  not_open:"Chưa đến giờ mở quà.", no_match:"Tên và số định danh không khớp. Kiểm tra lại cách viết tên lúc đăng ký nhé.",
+  too_few:"Cần ít nhất 2 người tham gia.", net:"Không kết nối được, thử lại sau ít phút." };
+const showErr = (id, code) => { const e = $(id); e.textContent = ERR[code] || ERR.net; e.classList.remove("hide"); };
+
+let st = null, offset = 0, busy = false;
+const fmt = ms => new Date(ms).toLocaleString("vi-VN", {weekday:"long", day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+const pad = n => String(n).padStart(2,"0");
+
+function tick(){
+  if(!st) return;
+  const now = Date.now() + offset;
+  if((st.phase !== "open" && now >= st.open || st.phase === "register" && now >= st.close) && !busy){ busy = true; refresh().finally(() => setTimeout(() => busy = false, 5000)); return; }
+  let left = Math.max(0, st.open - now);
+  const d = Math.floor(left/864e5); left -= d*864e5;
+  const h = Math.floor(left/36e5); left -= h*36e5;
+  const m = Math.floor(left/6e4);
+  $("cdD").textContent = d; $("cdH").textContent = pad(h); $("cdM").textContent = pad(m);
+}
+
+function render(){
+  $("loading").classList.add("hide");
+  ["regCard","mineCard","lockCard","openCard"].forEach(id => $(id).classList.add("hide"));
+  const mine = store.get(MINE);
+  $("countWrap").classList.toggle("hide", st.phase === "open");
+  $("when").textContent = "Mở quà: " + fmt(st.open);
+  if(st.phase === "register"){
+    $("regInfo").textContent = st.count + " người đã tham gia. Đăng ký đóng lúc " + fmt(st.close) + ".";
+    if(mine) showMine(mine); else $("regCard").classList.remove("hide");
+  } else if(st.phase === "locked"){
+    $("lockInfo").textContent = "Đăng ký đã đóng với " + st.count + " người. Hẹn gặp lại vào ngày mở quà!";
+    $("lockCard").classList.remove("hide");
+    if(mine) showMine(mine);
+  } else {
+    $("openCard").classList.remove("hide");
+    if(mine){ if(!$("revName").value) $("revName").value = mine.name; if(!$("revId").value) $("revId").value = mine.id; }
+  }
+  tick();
+}
+
+function showMine(m){
+  $("mineNum").textContent = m.id; $("mineCard").classList.remove("hide");
+  $("mineTitle").textContent = "Chào " + m.name + "!";
+  setTag(m.id); $("gift").classList.add("open");
+}
+function setTag(n){ $("tagNum").textContent = n; }
+
+async function refresh(){
+  try{ const s = await api("status"); st = s; offset = (s.now || Date.now()) - Date.now(); render(); }
+  catch(e){ $("loading").textContent = "Không tải được. Kiểm tra kết nối hoặc link Google Sheet."; }
+}
+
+$("regForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("regErr").classList.add("hide");
+  const btn = $("regBtn"); btn.disabled = true; btn.textContent = "Đang gửi…";
+  try{
+    const r = await api("register", {name: $("regName").value});
+    if(!r.ok) showErr("regErr", r.error);
+    else { store.set(MINE, {id:r.id, name:r.name}); st.count = r.count;
+      const g = $("gift"); g.classList.remove("open"); setTag(r.id); g.classList.add("shake");
+      setTimeout(() => { g.classList.remove("shake"); render(); window.scrollTo({top:0,behavior:"smooth"}); }, 900); }
+  }catch(err){ showErr("regErr","net"); }
+  btn.disabled = false; btn.textContent = "Xác nhận tham gia";
+});
+
+$("revForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("revErr").classList.add("hide"); $("revOut").classList.add("hide");
+  const btn = $("revBtn"); btn.disabled = true; btn.textContent = "Đang mở…";
+  try{
+    const r = await api("reveal", {name: $("revName").value, id: $("revId").value.trim()});
+    if(!r.ok) showErr("revErr", r.error);
+    else { const g = $("gift"); g.classList.remove("open"); setTag(r.gift); g.classList.add("shake");
+      setTimeout(() => { g.classList.remove("shake"); g.classList.add("open");
+        $("revNum").textContent = r.gift; $("revWho").textContent = r.name + ", quà của bạn là món số " + r.gift;
+        $("revOut").classList.remove("hide"); }, 900); }
+  }catch(err){ showErr("revErr","net"); }
+  btn.disabled = false; btn.textContent = "Mở quà";
+});
+
+$("otherBtn").addEventListener("click", () => { store.del(MINE); $("regName").value = ""; $("gift").classList.remove("open"); setTag("?"); render(); $("regName").focus(); });
+
+if(!API_URL){
+  $("demo").classList.remove("hide");
+  const mark = () => { const ph = demo.db().phase; document.querySelectorAll("[data-ph]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ph===ph)); };
+  document.querySelectorAll("[data-ph]").forEach(b => b.addEventListener("click", () => {
+    const d = demo.db(); d.phase = b.dataset.ph; demo.save(d); mark();
+    $("gift").classList.remove("open"); $("revOut").classList.add("hide"); refresh(); }));
+  $("demoReset").addEventListener("click", () => { store.del(DEMO); store.del(MINE); location.reload(); });
+  mark();
+}
+refresh();
+const timer = setInterval(tick, 1000);
+const poll = setInterval(() => { if(document.visibilityState === "visible") api("status").then(s => { if(st && s.phase === st.phase){ st.count = s.count; } else { st = s; render(); } }).catch(()=>{}); }, 60000);
+}
+</script>
+</body>
+</html>
